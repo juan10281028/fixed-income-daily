@@ -129,6 +129,7 @@ def build_block(links, latest, base):
 def sync_docs(date):
     """site/ 同步到 docs/：根目录为最新一期，archive/<date>/ 留档。"""
     DOCS.mkdir(exist_ok=True)
+    (DOCS / ".nojekyll").touch()  # 静态 HTML 直接发布，跳过 Jekyll 构建
     for name in REPORT_FILES:
         src = SITE / name
         if src.exists():
