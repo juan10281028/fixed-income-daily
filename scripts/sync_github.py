@@ -225,7 +225,8 @@ def enable_pages(repo, token, branch="main", path="/docs"):
         srcd = (body or {}).get("source") or {}
         if srcd.get("branch") == branch and srcd.get("path") == path:
             return True, "Pages 已启用"
-    code, body = api("PUT", f"/repos/{repo}/pages", token, {"source": {"branch": branch, "path": path}})
+    method = "POST" if code == 404 else "PUT"
+    code, body = api(method, f"/repos/{repo}/pages", token, {"source": {"branch": branch, "path": path}})
     if code in (201, 204):
         return True, "Pages 已启用（main:/docs）"
     msg = body.get("message") if isinstance(body, dict) else str(body)
