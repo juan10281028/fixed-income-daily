@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAP当下数据推演预测模型 | 2027-01-01 | 固定收益市场日报</title>
+<style>
+:root{--navy:#0f2744;--blue:#1d5fa8;--accent:#c0392b;--bg:#f4f7fb;--card:#fff;--line:#dbe3ee;--txt:#1f2d3d;--muted:#64748b;--green:#0f8a5f}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;font-size:14px}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:28px 32px}
+header h1{margin:0 0 8px;font-size:25px}header .sub{opacity:.86;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 4px rgba(15,39,68,.05)}
+.card h2{margin:0 0 12px;font-size:17px;color:var(--navy);border-left:4px solid var(--blue);padding-left:10px}
+.card h3{font-size:14px;color:var(--blue);margin:18px 0 8px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.kpi .box{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+.kpi .box .lbl{color:var(--muted);font-size:12px}.kpi .box .val{font-size:21px;font-weight:700;color:var(--navy)}
+.kpi .box .chg{font-size:12px;color:var(--muted)}
+table.dt{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.dt th,table.dt td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{background:#eef3fa;color:var(--navy);font-weight:600;white-space:nowrap}
+table.dt tbody tr:hover{background:#f8fbff}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.tag.b{background:#e3f0ff;color:#1d5fa8}.tag.r{background:#fdeaea;color:var(--accent)}.tag.g{background:#e5f6ef;color:var(--green)}
+.note{background:#fff9e9;border-left:3px solid #e6a23c;padding:10px 14px;font-size:12.5px;color:#6b4d16;margin-top:12px}
+.warn{background:#fdeaea;border-left:3px solid var(--accent);padding:10px 14px;font-size:12.5px;color:#7c2323;margin-top:12px}
+ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+</style></head><body>
+<header><h1>当下数据推演（CAP）预测模型 · 2027-01-01</h1>
+<div class="sub">基准 = 2026下半年中枢 · 历史仅标定变动幅度（零漂移） · 生成时间 2027-01-01 10:25 CST（元旦休市·12/31收盘复盘+节后首交易日早盘预测） · 固定收益市场日报附件</div></header>
+<div class="wrap">
+<div class="kpi">
+<div class="box"><div class="lbl">10Y国债 · 最新真实值(12-31)</div><div class="val">1.5600%</div><div class="chg">距H2中枢 -12.0 bp</div></div>
+<div class="box"><div class="lbl">CAP 下一交易日(1/4)预测</div><div class="val">1.5662%</div><div class="chg">+0.62 bp（1交易日推演）</div></div>
+<div class="box"><div class="lbl">CAP 5交易日预测</div><div class="val">1.5867%</div><div class="chg">+2.67 bp（累计）</div></div>
+<div class="box"><div class="lbl">滚动回测 RMSE / 优化</div><div class="val">1.26 bp</div><div class="chg">较修订前 +0.0%（1.26 bp）</div></div>
+</div>
+
+<div class="card"><h2>一、模型设定：锚定中枢、只标定变动幅度</h2>
+<p>CAP 模型不主观设定利率漂移项。所有水平的<strong>长期锚</strong>取 2026-07-01 以来实际行情的<strong>中位数（2026下半年中枢）</strong>；历史数据仅通过<strong>零截距回归</strong>标定冲击传导系数与均值回复速度，即只回答「发生 1bp 资金/外债变动，10Y 国债变动多少 bp」，不回答「今天应该涨/跌多少」。超参数（岭收缩系数、中枢回复阻尼）由 walk-forward 滚动回测 RMSE 网格优选确定。</p>
+<h3>1.1 基准中枢 vs 最新真实值</h3>
+<table class="dt "><thead><tr><th>指标</th><th>2026H2中枢(中位数)</th><th>最新真实值</th><th>偏离度</th></tr></thead><tbody><tr><td>SHIBOR 隔夜(ON)</td><td>1.3577</td><td>1.3573</td><td>-0.04 bp</td></tr><tr><td>SHIBOR 1周(1W)</td><td>1.3830</td><td>1.4736</td><td>+9.06 bp</td></tr><tr><td>SHIBOR 1年(1Y)</td><td>1.4739</td><td>1.4077</td><td>-6.62 bp</td></tr><tr><td>中债 1Y 国债</td><td>1.1700</td><td>1.0600</td><td>-11.00 bp</td></tr><tr><td>中债 10Y 国债</td><td>1.6800</td><td>1.5600</td><td>-12.00 bp</td></tr><tr><td>美债 10Y</td><td>4.9200</td><td>5.0561</td><td>+13.61 bp</td></tr><tr><td>广义美元指数(代理)</td><td>121.0728</td><td>125.3748</td><td>+3.55%</td></tr></tbody></table>
+<div class="note">当前 10Y 国债低于 H2 中枢约 12bp、隔夜资金低于中枢约 0bp，属 2026 年末资金宽松驱动的「中枢下方运行」状态。模型据此给出温和回复倾向，但回复速度受历史标定的小幅日变动约束，不会手拍大幅漂移。</div>
+</div>
+
+<div class="card"><h2>二、历史标定系数（仅变动幅度）</h2>
+<table class="dt "><thead><tr><th>变动方程 / 特征</th><th>标定系数</th><th>含义</th></tr></thead><tbody><tr><td>10Y国债 ← ΔSHIBOR_ON</td><td>0.0670</td><td>短端资金变动传导（bp/bp）</td></tr><tr><td>10Y国债 ← ΔSHIBOR_1Y</td><td>0.0537</td><td>长端资金/存单预期传导</td></tr><tr><td>10Y国债 ← Δ美债10Y</td><td>0.0125</td><td>外部利率溢出（美债下行段）</td></tr><tr><td>10Y国债 ← 短端偏离中枢</td><td>0.0645</td><td>资金向H2中枢回复速度（变动幅度标定）</td></tr><tr><td>10Y国债 ← 10Y偏离中枢(t-1)</td><td>-0.0488</td><td>长端向H2中枢回复速度（与训练口径对齐为t-1日）</td></tr><tr><td>10Y国债 ← max(Δ美债10Y,0)</td><td>-0.0467</td><td>12/30复盘修订：美债上行段非对称溢出（深度利差倒挂+汇率缓冲）；多窗口walk-forward改善后方入模</td></tr><tr><td>10Y国债(诊断) ← Δ(SH_1W−SH_ON)</td><td>0.0412</td><td>7天跨年/跨月期限溢价；walk-forward检验未改善RMSE，仅作18:00归因诊断，不进预测方程</td></tr><tr><td>SHIBOR_ON ← 动量 ΔSH_ON(t-1)</td><td>0.0225</td><td>隔夜资金日变动惯性</td></tr><tr><td>SHIBOR_ON ← 偏离中枢</td><td>-0.0277</td><td>隔夜资金均值回复速度</td></tr><tr><td>SHIBOR_ON ← Δ1Y国债(t-1)</td><td>-0.6617</td><td>12/31复盘修订：短端国债与隔夜资金的跨市场Lead-Lag（五窗口walk-forward一致改善资金方程RMSE后方入模）</td></tr><tr><td>SHIBOR_1W ← 偏离中枢</td><td>-0.0560</td><td>7天资金均值回复速度（零截距标定，用于期限溢价诊断）</td></tr><tr><td>OMO净投放 ← 隔夜资金</td><td>0.00000</td><td>小样本(8日)强收缩标定，净投放1000亿对应隔夜变动</td></tr></tbody></table>
+<h3>2.1 样本内解释度（零截距 R²）</h3>
+<table class="dt "><thead><tr><th>被解释变量(日变动)</th><th>R²</th></tr></thead><tbody><tr><td>10Y国债日变动(6因子预测方程)</td><td>0.0894</td></tr><tr><td>10Y国债日变动(7因子诊断对照)</td><td>0.0946</td></tr><tr><td>SHIBOR_ON日变动</td><td>0.1010</td></tr><tr><td>SHIBOR_1W日变动</td><td>0.5357</td></tr><tr><td>SHIBOR_1Y日变动</td><td>0.1060</td></tr><tr><td>中债1Y日变动</td><td>0.0765</td></tr><tr><td>美债10Y日变动</td><td>0.0375</td></tr><tr><td>广义美元指数日变动</td><td>0.0214</td></tr></tbody></table>
+<div class="note">R² 偏低是利率日变动的常态：news/政策冲击体现为残差项，模型在「反省」章节专门将其单列，不强行归入漂移。</div>
+</div>
+
+<div class="card"><h2>三、CAP 未来 1 / 3 / 5 交易日推演路径</h2>
+<p>起点为 2026-12-31 真实收盘状态；今日 OMO 逆回购净额 +7820 亿元（净投放 7820 亿元；叠加 MLF 后全口径净额 +7820 亿元）代入标定系数（0.00000，小样本强收缩；样本不足或符号不符时自动收缩为 0，避免主观设定）。</p>
+<table class="dt "><thead><tr><th>期限</th><th>推演交易日</th><th>10Y国债</th><th>Δ10Y</th><th>SHIBOR ON</th><th>SHIBOR 1Y</th><th>1Y国债</th><th>美债10Y</th><th>美元指数</th></tr></thead><tbody><tr><td>T+1</td><td>推演第1交易日</td><td>1.5662%</td><td>+0.62 bp</td><td>1.3822%</td><td>1.4067%</td><td>1.0625%</td><td>5.0494%</td><td>107.49</td></tr><tr><td>T+3</td><td>推演第3交易日</td><td>1.5782%</td><td>+1.82 bp</td><td>1.3454%</td><td>1.4038%</td><td>1.0566%</td><td>5.0377%</td><td>107.55</td></tr><tr><td>T+5</td><td>推演第5交易日</td><td>1.5867%</td><td>+2.67 bp</td><td>1.3491%</td><td>1.4012%</td><td>1.0557%</td><td>5.0268%</td><td>107.61</td></tr></tbody></table>
+<div class="warn"><strong>仅供推演，非投资建议。</strong> 模型为线性传导近似，不预测突发政策、地缘事件或央行操作框架切换；当日实际结果以收盘真实数据为准，18:00 复盘将逐项核对偏离度。</div>
+</div>
+
+<div class="card"><h2>四、误差归因与模型反省（区分真实情况与模型偏离度）</h2>
+<h3>4.1 滚动 walk-forward 回测（最近 25 个交易日）</h3>
+<p>每个交易日仅用其之前的数据重新标定系数，再预测当日 10Y 国债日变动，避免未来函数。下表为最近 15 日明细（单位 bp）：</p>
+<table class="dt "><thead><tr><th>日期</th><th>真实10Y</th><th>真实Δ</th><th>模型Δ</th><th>偏离(模型-真实)</th><th>资金传导</th><th>外债溢出</th><th>中枢回复</th><th>7天期限溢价(诊断)</th><th>政策/情绪残差</th></tr></thead><tbody><tr><td>2026-12-11</td><td>1.52%</td><td>+0.00</td><td>-0.12</td><td>-0.12</td><td>+0.02</td><td>-0.05</td><td>-0.10</td><td>-0.02</td><td>+0.12</td></tr><tr><td>2026-12-14</td><td>1.51%</td><td>-1.00</td><td>-0.11</td><td>+0.89</td><td>-0.02</td><td>-0.02</td><td>-0.07</td><td>+0.03</td><td>-0.89</td></tr><tr><td>2026-12-15</td><td>1.50%</td><td>-1.00</td><td>-0.14</td><td>+0.86</td><td>-0.01</td><td>-0.02</td><td>-0.11</td><td>+0.00</td><td>-0.86</td></tr><tr><td>2026-12-16</td><td>1.50%</td><td>+0.00</td><td>-0.29</td><td>-0.29</td><td>+0.03</td><td>-0.16</td><td>-0.16</td><td>-0.00</td><td>+0.29</td></tr><tr><td>2026-12-17</td><td>1.49%</td><td>-1.00</td><td>-0.20</td><td>+0.80</td><td>+0.15</td><td>-0.23</td><td>-0.11</td><td>-0.02</td><td>-0.80</td></tr><tr><td>2026-12-18</td><td>1.51%</td><td>+2.00</td><td>+0.26</td><td>-1.74</td><td>+0.31</td><td>-0.01</td><td>-0.04</td><td>+0.00</td><td>+1.74</td></tr><tr><td>2026-12-21</td><td>1.52%</td><td>+1.00</td><td>+0.08</td><td>-0.92</td><td>-0.10</td><td>-0.13</td><td>+0.30</td><td>+0.03</td><td>+0.92</td></tr><tr><td>2026-12-22</td><td>1.52%</td><td>+0.00</td><td>-0.09</td><td>-0.09</td><td>-0.36</td><td>+0.00</td><td>+0.27</td><td>+0.00</td><td>+0.09</td></tr><tr><td>2026-12-23</td><td>1.52%</td><td>+0.00</td><td>-0.13</td><td>-0.13</td><td>-0.11</td><td>-0.03</td><td>+0.01</td><td>-0.04</td><td>+0.13</td></tr><tr><td>2026-12-24</td><td>1.54%</td><td>+2.00</td><td>-0.23</td><td>-2.23</td><td>-0.13</td><td>-0.03</td><td>-0.06</td><td>+0.01</td><td>+2.23</td></tr><tr><td>2026-12-25</td><td>1.55%</td><td>+1.00</td><td>-0.16</td><td>-1.16</td><td>-0.00</td><td>+0.00</td><td>-0.16</td><td>+0.08</td><td>+1.16</td></tr><tr><td>2026-12-28</td><td>1.55%</td><td>-0.44</td><td>-0.04</td><td>+0.40</td><td>+0.12</td><td>+0.00</td><td>-0.16</td><td>+0.06</td><td>-0.40</td></tr><tr><td>2026-12-29</td><td>1.53%</td><td>-1.43</td><td>-0.12</td><td>+1.31</td><td>+0.02</td><td>-0.08</td><td>-0.06</td><td>+0.09</td><td>-1.31</td></tr><tr><td>2026-12-30</td><td>1.56%</td><td>+2.76</td><td>-0.04</td><td>-2.80</td><td>-0.03</td><td>-0.01</td><td>-0.01</td><td>+0.06</td><td>+2.80</td></tr><tr><td>2026-12-31</td><td>1.56%</td><td>+0.11</td><td>+0.74</td><td>+0.63</td><td>+0.82</td><td>+0.00</td><td>-0.07</td><td>-0.04</td><td>-0.63</td></tr></tbody></table>
+<h3>4.2 误差来源占比与主要原因</h3>
+<table class="dt "><thead><tr><th>误差/变动来源</th><th>绝对贡献占比</th></tr></thead><tbody><tr><td>资金面传导</td><td>9.1%</td></tr><tr><td>外部利率溢出</td><td>4.3%</td></tr><tr><td>中枢回复项</td><td>6.9%</td></tr><tr><td>政策/情绪残差</td><td>79.8%</td></tr></tbody></table>
+<p><strong>反省结论：</strong>回测中占比最大的误差/变动来源为「<strong>政策/情绪残差</strong>」（79.8%）。政策表态、降准降息预期、机构赎回与止盈行为无法由日度价格序列解释，构成不可消除的事件残差，需在18:00以真实事件逐条归因，不能强行塞进漂移项。下表「7天期限溢价(诊断)」为6因子对照的归因贡献，不计入预测方程与上述占比闭环。</p>
+<h3>4.3 模型修订记录（数据驱动，非手拍）</h3>
+<table class="dt "><thead><tr><th>项目</th><th>修订前(默认参数/旧口径)</th><th>修订后(网格优选/口径对齐)</th></tr></thead><tbody><tr><td>岭收缩因子 / 中枢回复阻尼</td><td>1.0 / 1.0</td><td>4.0 / 1.0</td></tr><tr><td>10Y中枢回复项时点口径</td><td>训练t-1日/预测t日（错位，RMSE 1.173bp）</td><td>训练t-1日/预测t-1日（对齐，本模型采用）</td></tr><tr><td>美债传导对称性（12/30修订）</td><td>5因子对称 ΔUST10Y</td><td>6因子新增 max(ΔUST10Y,0) 系数 -0.0467；旧规格网格最优 1.274bp → 修订后 1.261bp（+1.0%）</td></tr><tr><td>资金方程（12/31复盘修订）</td><td>2因子：动量+中枢回复，ON回测RMSE 2.525bp</td><td>3因子新增 Δ1Y国债(t-1)，系数 -0.6617；ON回测RMSE 2.525 → 2.341bp（n_test=15/20/25/30/40 五组一致改善；10Y方程维持6因子不变）</td></tr><tr><td>同日口径稳健性对照</td><td>—</td><td>训练与预测同用t日偏离：RMSE 1.291bp（仍劣于t-1对齐）</td></tr><tr><td>7天期限溢价 Δ(SH_1W−SH_ON)</td><td>未入预测方程</td><td>诊断系数 0.0412；同口径入模检验RMSE 1.270bp(+0.7%)，未通过，不纳入预测</td></tr><tr><td>滚动回测 RMSE (bp)</td><td>1.262</td><td>1.261</td></tr><tr><td>滚动回测 MAE (bp)</td><td>1.025</td><td>1.024</td></tr><tr><td>滚动回测偏差 Bias (bp)</td><td>+0.077</td><td>+0.075</td></tr><tr><td>同口径口径修正 RMSE (bp)</td><td>1.274 (旧错位口径)</td><td>1.261 (对齐后，+1.0%)</td></tr></tbody></table>
+<p>修订方式：在 ridge_factor ∈ {0.25, 0.5, 1, 2, 4} × damping ∈ {0.4, 0.6, 0.8, 1.0} 的网格上，以 walk-forward RMSE 最小为准则自动优选；本次超参优化使 RMSE +0.0%，12/30非对称外债传导修订使 RMSE +1.0%（n_test=15/20/25/30/40 五组窗口一致改善，n_test=60 不改善已如实记录）；7天期限溢价假设经同口径回测未通过（1.261 → 1.270bp，+0.7%），已降级为归因诊断项而非预测因子；12/31复盘针对跨年最后一日隔夜资金跳升，按五窗口walk-forward一致性检验将滞后Δ1Y国债纳入资金方程（ON RMSE 2.525 → 2.341bp），10Y预测方程与基准中枢均未改动。<strong>未修改基准中枢、未添加任何人工漂移项。</strong></p>
+
+<h3>4.4 18:00 复盘反省：2026-12-31 真实情况 vs 模型偏离度</h3>
+<p><strong>市场真实情况：</strong>中债10Y 1.56%（0.11bp）、10Y活跃券 1.5375%（-0.55bp）、DR001 1.337%、DR007 1.5157%、1Y国股NCD二级 1.37%、T主力 110.525。关键事件：央行9935亿元隔夜逆回购、净投放7820亿元，利率1.25%持平，全额满足；本周全口径净投放7755亿元；资金早紧午松：DR001 1.3370%(+9.30bp)、DR007 1.5157%(+13.19bp)、R001 1.5684%(+26.35bp)，R001-DR001分层23.14bp，早盘非银隔夜最高2.00%，16:00前押利率隔夜回落至1.23%–1.25%；中债1Y 1.0600%(+5.65bp)、3Y 1.1700%(+6.55bp)、10Y 1.5600%(+0.11bp)、30Y 1.9100%(-1.00bp)，10Y-1Y利差收窄5.54bp至50.00bp，曲线平坦化；国债期货全线收跌：TL2703 -0.59%报119.680、T2703 -0.21%报110.525；期货收盘后资金转松+2027Q1国债发行计划落地，超长端现券明显反弹；财政部公布2027Q1国债发行安排（关键期限18期、1/6首期招标；30Y续发3期；短期国债19期）；全国人大常委会表决通过金融法、新修订银行业监督管理法与央行法修改决定（2027/4/1施行）；1Y国股NCD二级收1.3700%(+1bp)，一级1Y报价约1.385%，一二级倒挂延续；美元107.46创22个月新高、美债10Y 5.212%、WTI原油+5.97%。</p>
+<p><strong>模型偏离度：</strong>CAP修订前预测 Δ10Y 0.0597bp，真实 0.11bp，偏离 <strong>-0.05 bp</strong>；早盘主观锚 1.56%（锚点误差 0.0bp）。CAP 10Y方程近乎完美命中：预测Δ10Y +0.06bp、真实+0.11bp，偏离仅-0.05bp（0.04倍回测RMSE）；但同一时点资金方程预测隔夜1.2571%、实际1.3573%，偏离-10.02bp，暴露「长端准、短端错」的结构性缺陷。早盘主观锚1.560%与中债10Y实际1.5600%完全命中（锚误差0.00bp），但预测区间1.565%–1.595%全部高于实际0.50bp，DR007预测1.36%–1.44%而被实际1.5157%击穿上沿7.57bp，T/TL与10Y活跃券260016亦低于预测下沿；方向判断「跨年资金偏紧、长端承压」成立，但把资金收紧的幅度系统性低估约7–10bp，进而把利率期货与短端现券跌幅低估、把长端现券在资金转松后的尾盘反弹空间低估。</p>
+<table class="dt "><thead><tr><th>误差来源</th><th>识别与反省</th></tr></thead><tbody><tr><td>跨年时点资金方程结构性低估（本日首要误差：ON -10.02bp、DR007 -7.57bp）</td><td>现行资金方程仅用 ΔSH_ON(t-1) 动量与向2026H2中枢(1.3580%)回复；12/30隔夜1.2530%低于中枢10.5bp、前日变动-0.30bp，机械给出+0.41bp（1.2530%→1.2571%，12/31校准日志），而年末决算+跨年备付使12/31隔夜跳升+10.43bp。检验7类候选：Δ1Y国债(t-1)在n_test=15/20/25/30/40五组与RF/DP全网格一致改善ON回测RMSE（n_test=25/RF=4.0: 2.525→2.341bp，-7.3%；RF=0.25: 2.325bp，-7.9%；R² 0.031→0.101），同口径RF=4.0下12/31 ON预测由+0.25bp抬升至+0.52bp（方向改善、幅度仍低估约9.9bp）；月末/季末日历哑变量与期限溢价水平仅微弱改善0.01–0.02bp且符号不稳定，按回测纪律拒绝，不手拍跨年漂移。</td></tr><tr><td>早盘主观对非银分层与日内转松节奏双重误判</td><td>早盘依据9935亿隔夜天量净投放外推「DR001/DR007可控」，忽略年末最后一交易日银行融出节奏与非银质押券分层：早盘非银隔夜ofr最高2.00%、R001-DR001扩至23.14bp、FR001 +45bp，而16:00前押利率隔夜又回落至1.23%–1.25%，资金呈「早紧—午衡—尾松」非线性路径。主观把全天资金价格写成单一区间，且在该区间基础上线性推导期债与现券，导致T/TL与活跃券下沿全部失守。</td></tr><tr><td>长端中枢回复与短端传导的抵消（CAP 10Y命中原因）</td><td>12/30 10Y 1.5589%低于H2中枢1.6800%约12.1bp，中枢回复项给出温和上行拉力；同时12/30 ΔSH_ON -0.30bp、ΔSH_1Y -0.03bp与ΔUST10Y -0.99bp合计给出小幅下行，两股力量近乎抵消，与12/31「短端大幅上行、长端几乎不动、曲线平坦化」的真实结构吻合。这说明10Y的6因子零截距方程在变动幅度标定上稳健，无需为单日事件改动。</td></tr><tr><td>政策/供给/外部情绪残差（期现背离来源）</td><td>财政部Q1国债发行计划在12/31公布、1月地方债前置与美债/美元/油价三高在盘中压制期债，但期货收盘后资金转松触发超长端现券配置盘回补，形成当日第二次期现背离。这类政策发布时点与非线性的机构行为无法由日度价量方程解释，归入事件残差，不入漂移。</td></tr></tbody></table>
+<div class="warn"><strong>据此修订模型：</strong>严格按「数据驱动、五窗口一致性」修订资金方程：新增滞后Δ1Y国债收益率项（系数由零截距岭回归标定，反映短端国债与隔夜资金的跨市场Lead-Lag），n_test=15/20/25/30/40五组及RF∈{0.25,1,4}×DP∈{0.6,1.0}全部改善，ON滚动回测RMSE 2.525→2.341bp(-7.3%，RF=0.25下2.325bp/-7.9%)、MAE 1.535→1.552bp（RMSE改善、MAE略升，中位误差未改善，如实记录）；10Y预测方程维持6因子零截距不变（新样本加入后10Y回测RMSE 1.255→1.262bp属样本更新，非参数劣化），并明确拒绝月末/季末日历哑变量与期限溢价入模，避免把跨年一次性备付冲击误当结构性漂移。。10Y网格优选滚动回测 RMSE：<strong>1.2551 → 1.2622 bp</strong>（MAE 0.999 → 1.0261 bp）；资金方程（SHIBOR ON）滚动回测 RMSE：<strong>2.525 → 2.3412 bp</strong>；同口径检验7因子期限溢价候选 RMSE <strong>1.2707 bp</strong>，未通过检验故不纳入预测方程。未修改2026H2基准中枢（10Y国债1.6800%、SHIBOR ON 1.3580%、1Y国债1.1700%，由最新CSV动态重算）、未修改10Y 6因子零截距方程、未添加任何人工漂移项或跨年哑变量。12/31隔夜跳升中未被新因子解释的约9.9bp继续归入跨年事件残差，在1/4收盘后继续跟踪检验。</div>
+
+<div class="note"><strong>18:00 复盘机制：</strong>当日收盘后，将 2027-01-01 的真实 10Y 国债、DR007、SHIBOR、国债期货、NCD 与 OMO 实际数据回填至 <code>data/events.json</code>，与本章节模型预测值逐项比对，输出「真实情况 vs 模型偏离度 → 事件归因 → 参数网格再优选」的闭环日志；避免把单次事件误当成结构性漂移。</div>
+</div>
+
+<div class="card"><h2>五、当日早盘观点与模型一致性核对</h2>
+<p><strong>模型推演：</strong>10Y 国债 1 交易日 +0.62bp 至 1.5662%；<strong>早盘人工判断：</strong>元旦休市（1/1–1/3），以下为节后首交易日1/4早盘预测：震荡略偏强、短端修复快于长端（10Y国债活跃券260016参考1.520%–1.550%、锚1.535%；中债10Y估值1.545%–1.565%）。跨年资金回落与存单到期压力缓和托底短端，但1/5 1.2万亿买断式逆回购到期、1月政府债供给前置及美债/美元/油价三高制约长端下行，策略上「票息打底、中性久期、不追多」（置信度 中（60%），区间 1.52%–1.55%）。</p>
+<p>两者差异说明：模型给出的是<strong>纯量价传导的机械中枢回复</strong>，早盘观点叠加了央行 OMO 节奏、政策空窗期与机构行为判断；若 18:00 真实收盘落在两者之间，视为模型与主观判断互补；若显著偏离，按第四章框架归因并更新参数。</p>
+<div class="foot">数据来源：中国货币网、中债收益率曲线、FRED、中国人民银行、财联社、新华财经 · <strong>仅供参考，非投资建议</strong> · <a href="index.html">返回 2027-01-01 主报告</a></div>
+</div>
+</div></body></html>

@@ -1,0 +1,4 @@
+.codebuddy/
+.cloudstudio
+__pycache__/
+*.pyc

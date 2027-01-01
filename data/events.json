@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-31",
+  "omo_history": [
+    {
+      "date": "2026-12-22",
+      "operation_yi": 2470,
+      "maturity_yi": 3960,
+      "net_yi": -1490,
+      "rate_pct": 1.25
+    },
+    {
+      "date": "2026-12-23",
+      "operation_yi": 1170,
+      "maturity_yi": 2470,
+      "net_yi": -1300,
+      "rate_pct": 1.25
+    },
+    {
+      "date": "2026-12-24",
+      "operation_yi": 585,
+      "maturity_yi": 1170,
+      "net_yi": -585,
+      "rate_pct": 1.25
+    },
+    {
+      "date": "2026-12-25",
+      "operation_yi": 180,
+      "maturity_yi": 585,
+      "net_yi": -405,
+      "rate_pct": 1.25,
+      "mlf_operation_yi": 2000,
+      "mlf_maturity_yi": 4000,
+      "total_net_yi": -2405
+    },
+    {
+      "date": "2026-12-28",
+      "operation_yi": 560,
+      "maturity_yi": 180,
+      "net_yi": 380,
+      "rate_pct": 1.25
+    },
+    {
+      "date": "2026-12-29",
+      "operation_yi": 1030,
+      "maturity_yi": 560,
+      "net_yi": -1530,
+      "rate_pct": 1.25,
+      "note": "1030亿隔夜+2000亿7天期逆回购，到期560亿隔夜+4000亿14天"
+    },
+    {
+      "date": "2026-12-30",
+      "operation_yi": 2115,
+      "maturity_yi": 1030,
+      "net_yi": 1085,
+      "rate_pct": 1.25,
+      "note": "2115亿隔夜逆回购(1.25%持平、全额满足)，到期1030亿隔夜，净投放1085亿"
+    },
+    {
+      "date": "2026-12-31",
+      "operation_yi": 9935,
+      "maturity_yi": 2115,
+      "net_yi": 7820,
+      "rate_pct": 1.25,
+      "note": "公告[2026]第256号，9935亿隔夜逆回购(1.25%持平、全额满足)，到期2115亿隔夜，净投放7820亿；本周净投放7755亿"
+    }
+  ],
+  "prediction_2026_12_24": {
+    "cgb_10y_today_pct": [
+      1.5,
+      1.54
+    ],
+    "cgb_10y_point_pct": 1.522,
+    "dr007_pct": [
+      1.24,
+      1.29
+    ],
+    "ncd_1y_secondary_pct": [
+      1.375,
+      1.395
+    ],
+    "t_futures": "偏强震荡，T主力参考110.50-110.70",
+    "actual_check": {
+      "cgb_10y_active_pct": 1.523,
+      "dr007_pct": 1.2577,
+      "ncd_1y_secondary_pct": 1.3875,
+      "t_futures_close": 110.53,
+      "result": "三项价格与T主力收盘110.530全部命中预测区间，10Y锚点误差+0.1bp"
+    }
+  },
+  "prediction_2026_12_25": {
+    "cgb_10y_today_pct": [
+      1.515,
+      1.545
+    ],
+    "cgb_10y_point_pct": 1.528,
+    "cgb_10y_curve_today_pct": [
+      1.535,
+      1.56
+    ],
+    "dr007_pct": [
+      1.25,
+      1.29
+    ],
+    "ncd_1y_secondary_pct": [
+      1.38,
+      1.4
+    ],
+    "t_futures": "偏弱震荡，T主力参考110.40-110.60；TL弱于T",
+    "cap_predicted_d_cgb10_bp": -0.27,
+    "actual_check": {
+      "cgb_10y_active_pct": 1.53,
+      "cgb_10y_curve_pct": 1.55,
+      "cgb_10y_curve_chg_bp": 1.0,
+      "dr007_pct": 1.2935,
+      "shibor_on_pct": 1.238,
+      "shibor_1w_pct": 1.2905,
+      "ncd_1y_secondary_pct": 1.39,
+      "t_futures_close": 110.45,
+      "morning_result": "10Y活跃券1.530%(锚点误差+0.2bp)、1Y NCD 1.390%、T主力110.450均命中预测区间；DR007 1.2935%略超上限0.35bp(7天首次跨年量价齐升)",
+      "cap_deviation_bp": -1.27,
+      "cap_result": "CAP量价模型预测-0.27bp，真实中债10Y上行+1.00bp，偏离-1.27bp且方向相反；主因政策/情绪事件冲击(央行Q4例会首提「非理性交易行为」+取消免税/国债借入传闻)与7D跨年期限溢价(ΔSH_1W−SH_ON=+3.05bp)未入模",
+      "revision": "修正10Y中枢回复项时点口径错位（训练t-1日/旧预测t日），walk-forward RMSE 1.1726→1.1245bp(-4.1%)；Δ(SH_1W−SH_ON)7天期限溢价同口径检验1.1311bp(+0.6%)未通过，降级为归因诊断项；基准中枢与零漂移约束不变"
+    }
+  },
+  "prediction_morning": {
+    "date": "2026-12-31",
+    "cgb_10y_today_pct": [
+      1.545,
+      1.575
+    ],
+    "cgb_10y_point_pct": 1.56,
+    "cgb_10y_curve_today_pct": [
+      1.565,
+      1.595
+    ],
+    "dr007_pct": [
+      1.36,
+      1.44
+    ],
+    "ncd_1y_secondary_pct": [
+      1.355,
+      1.375
+    ],
+    "t_futures": "低开后弱势震荡，T主力参考110.58-110.76；TL 119.80-120.25，120元上方抛压未消化",
+    "cap_predicted_d_cgb10_bp": null
+  },
+  "actual_1800": {
+    "2026-12-30": {
+      "cgb_10y_active_pct": 1.545,
+      "cgb_10y_active_chg_bp": 1.75,
+      "cgb_10y_curve_pct": 1.5589,
+      "cgb_10y_curve_chg_bp": 2.76,
+      "dr001_pct": 1.2442,
+      "dr007_pct": 1.3838,
+      "shibor_on_pct": 1.253,
+      "shibor_1w_pct": 1.3776,
+      "ncd_1y_secondary_pct": 1.36,
+      "t_futures_close": 110.74,
+      "tl_futures_close": 120.33,
+      "cap_predicted_d_cgb10_bp": -0.03,
+      "cap_deviation_bp": -2.79,
+      "morning_result": "DR007 1.3838%、T 110.740、TL 120.330命中预测区间；10Y活跃券1.545%(超上沿2.0bp、锚误差+3.2bp)、中债10Y 1.5589%(超上沿1.69bp)、1Y NCD 1.3600%(低于下限1.5bp)突破区间，属明显误判"
+    }
+  },
+  "reflection_1800": {
+    "target_trading_day": "2026-12-30",
+    "status": "已写入market_snapshot.json.model_review；五组walk-forward检验拒绝全部候选新因子，维持6因子零截距方程与2026H2中枢，不手拍漂移；修正FRED刷新覆盖四位小数校准值的问题"
+  },
+  "prediction_2026_12_28": {
+    "cgb_10y_today_pct": [
+      1.515,
+      1.54
+    ],
+    "cgb_10y_point_pct": 1.526,
+    "cgb_10y_curve_today_pct": [
+      1.535,
+      1.555
+    ],
+    "dr007_pct": [
+      1.27,
+      1.32
+    ],
+    "ncd_1y_secondary_pct": [
+      1.38,
+      1.395
+    ],
+    "t_futures": "偏强震荡，T主力参考110.42-110.56；TL弹性大于T",
+    "cap_predicted_d_cgb10_bp": -0.19,
+    "actual_check": {
+      "cgb_10y_active_pct": 1.5235,
+      "cgb_10y_curve_pct": 1.5456,
+      "cgb_10y_curve_chg_bp": -0.44,
+      "dr007_pct": 1.3324,
+      "shibor_on_pct": 1.253,
+      "shibor_1w_pct": 1.322,
+      "ncd_1y_secondary_pct": 1.385,
+      "t_futures_close": 110.615,
+      "morning_result": "10Y活跃券1.5235%(区间1.515-1.540、锚1.526%)命中，锚点误差+0.25bp；中债10Y 1.5456%命中1.535-1.555%区间；1Y NCD 1.385%命中；DR007 1.3324%超上限1.24bp；T主力110.615高于上沿110.56，严重低估期债增仓动能",
+      "cap_deviation_bp": 0.25,
+      "cap_result": "CAP预测-0.19bp、真实-0.44bp，方向正确、幅度偏小，偏离+0.25bp；同期CAP对SHIBOR ON的预测为1.2423%(实际1.2530%，误差-1.07bp)，资金方程低估跨年备付",
+      "revision": "本日不新增预测因子；将「期货增仓动能」与「跨年期限溢价」列为归因项，检验同口径walk-forward能否改善后再决定是否入模"
+    }
+  },
+  "prediction_2026_12_29": {
+    "cgb_10y_today_pct": [
+      1.512,
+      1.535
+    ],
+    "cgb_10y_point_pct": 1.523,
+    "cgb_10y_curve_today_pct": [
+      1.535,
+      1.552
+    ],
+    "dr007_pct": [
+      1.31,
+      1.37
+    ],
+    "ncd_1y_secondary_pct": [
+      1.378,
+      1.392
+    ],
+    "t_futures": "高开震荡、上行动能衰减，T主力参考110.58-110.75；TL 119.85-120.30遇阻",
+    "cap_predicted_d_cgb10_bp": -0.11,
+    "actual_check": {
+      "cgb_10y_active_pct": 1.512,
+      "cgb_10y_active_chg_bp": -0.8,
+      "cgb_10y_curve_pct": 1.5313,
+      "cgb_10y_curve_chg_bp": -1.43,
+      "dr001_pct": 1.2487,
+      "dr007_pct": 1.356,
+      "shibor_on_pct": 1.256,
+      "shibor_1w_pct": 1.352,
+      "ncd_1y_secondary_pct": 1.3775,
+      "t_futures_close": 110.66,
+      "tl_futures_close": 120.0,
+      "morning_result": "10Y活跃券1.5120%(锚误差-1.1bp，踩区间下限)、DR007 1.3560%、1Y NCD 1.3775%(低0.05bp)、T 110.660、TL 120.000全部命中/基本命中；中债10Y 1.5313%低于预测下限0.37bp",
+      "cap_deviation_bp": 1.32,
+      "cap_result": "CAP预测-0.11bp、真实-1.43bp，方向正确但幅度仅约8%，偏离+1.32bp；主因险资配置需求增强+TL尾盘站上120带动现券的非线性联动，以及美债上行(+4.26bp)对国内长端溢出被深度倒挂与人民币升值缓冲，旧对称外债传导假设失效；资金方程ON预测1.2578% vs 实际1.2560%(误差+0.18bp)显著改善",
+      "revision": "12/30复盘新增 max(ΔUST10Y,0) 非对称外债传导项（6因子零截距），n_test=15/20/25/30/40五组walk-forward均改善RMSE，5因子旧规格1.1339→6因子1.1226bp(-1.0%)、MAE 0.8918→0.8899bp；7天期限溢价7因子候选1.1362bp仍拒绝；2026H2中枢与零漂移约束不变"
+    }
+  },
+  "prediction_2026_12_30": {
+    "date": "2026-12-30",
+    "cgb_10y_today_pct": [
+      1.505,
+      1.525
+    ],
+    "cgb_10y_point_pct": 1.513,
+    "cgb_10y_curve_today_pct": [
+      1.525,
+      1.542
+    ],
+    "dr007_pct": [
+      1.35,
+      1.43
+    ],
+    "ncd_1y_secondary_pct": [
+      1.375,
+      1.39
+    ],
+    "t_futures": "高开后涨幅收敛，T主力参考110.62-110.76；TL 119.95-120.35，120元上方需放量确认，滞涨即止盈",
+    "cap_predicted_d_cgb10_bp": null
+  }
+}
