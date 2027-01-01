@@ -76,6 +76,11 @@ def resolve_token():
     tok = os.environ.get("GITHUB_TOKEN", "").strip()
     if tok:
         return tok
+    local = Path("/root/.github_daily_token")
+    if local.exists():
+        tok = local.read_text(encoding="utf-8").strip()
+        if tok:
+            return tok
     if not Path(GET_TOKEN).exists():
         return ""
     p = sh(["bash", "-c", f'source "{GET_TOKEN}" github >/dev/null 2>&1; printf %s "$GITHUB_TOKEN"'])
@@ -98,13 +103,14 @@ def pages_base_for(repo):
 
 
 def page_url(date, latest, links, base, kind="main"):
-    """返回某日主报告或 CAP 报告的公开链接；无 Pages 基址时回退到 links.json 的 WorkBuddy 链接。"""
+    """返回某日主报告或 CAP 报告的公开链接；无归档或 Pages 基址时回退到 links.json 的 WorkBuddy 链接。"""
     key = date if kind == "main" else f"{date}-model-cap"
     if base:
         if date == latest:
             return base if kind == "main" else f"{base}model_report_cap.html"
         name = "index.html" if kind == "main" else "model_report_cap.html"
-        return f"{base}archive/{date}/{name}"
+        if (DOCS / "archive" / date / name).exists():
+            return f"{base}archive/{date}/{name}"
     return links.get(key, "")
 
 

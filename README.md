@@ -12,12 +12,12 @@
 | 日期 | 主报告 | CAP 推演模型 |
 |---|---|---|
 | 2027-01-01 | [市场报告](https://juan10281028.github.io/fixed-income-daily/) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/model_report_cap.html) |
-| 2026-12-31 | [市场报告](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-31/index.html) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-31/model_report_cap.html) |
-| 2026-12-30 | [市场报告](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-30/index.html) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-30/model_report_cap.html) |
-| 2026-12-29 | [市场报告](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-29/index.html) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-29/model_report_cap.html) |
-| 2026-12-28 | [市场报告](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-28/index.html) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-28/model_report_cap.html) |
-| 2026-12-25 | [市场报告](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-25/index.html) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-25/model_report_cap.html) |
-| 2026-12-24 | [市场报告](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-24/index.html) | [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/archive/2026-12-24/model_report_cap.html) |
+| 2026-12-31 | [市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) | [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C) |
+| 2026-12-30 | [市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) | [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C) |
+| 2026-12-29 | [市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) | [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C) |
+| 2026-12-28 | [市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) | [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C) |
+| 2026-12-25 | [市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) | [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C) |
+| 2026-12-24 | [市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) | [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C) |
 <!-- REPORT:END -->
 
 ## 目录结构
