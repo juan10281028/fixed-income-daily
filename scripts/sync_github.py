@@ -120,8 +120,14 @@ def build_block(links, latest, base):
         m = page_url(d, latest, links, base, "main")
         c = page_url(d, latest, links, base, "cap")
         rows.append(f"| {d} | [市场报告]({m}) | [CAP 推演模型]({c}) |")
-    head = (f"**最新一期（{latest}）**：[市场报告]({page_url(latest, latest, links, base, 'main')})"
-            f" · [CAP 推演模型]({page_url(latest, latest, links, base, 'cap')})")
+    wb_main = links.get(latest, "")
+    wb_cap = links.get(f"{latest}-model-cap", "")
+    head = ""
+    if wb_main.startswith("http") and wb_cap.startswith("http"):
+        head += (f"**国内直连（推荐，{latest}）**：[市场报告]({wb_main})"
+                 f" · [CAP 推演模型]({wb_cap})\n\n")
+    head += (f"**最新一期（{latest}）**：[市场报告]({page_url(latest, latest, links, base, 'main')})"
+             f" · [CAP 推演模型]({page_url(latest, latest, links, base, 'cap')})")
     table = "| 日期 | 主报告 | CAP 推演模型 |\n|---|---|---|\n" + "\n".join(rows)
     return f"<!-- REPORT:START -->\n{head}\n\n{table}\n<!-- REPORT:END -->"
 

@@ -7,6 +7,8 @@
 ## 报告入口
 
 <!-- REPORT:START -->
+**国内直连（推荐，2027-01-01）**：[市场报告](https://ae4e79de5478512b3.app.workbuddy.host/?sharecode=D22UWBLN5C) · [CAP 推演模型](https://ae4e79de5478512b3.app.workbuddy.host/model_report_cap.html?sharecode=D22UWBLN5C)
+
 **最新一期（2027-01-01）**：[市场报告](https://juan10281028.github.io/fixed-income-daily/) · [CAP 推演模型](https://juan10281028.github.io/fixed-income-daily/model_report_cap.html)
 
 | 日期 | 主报告 | CAP 推演模型 |
